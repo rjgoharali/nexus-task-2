@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="form-card" aria-labelledby="form-title">
+      <div class="card-intro">
+        <p class="eyebrow">Application Form</p>
+        <h1 id="form-title">Travel Support Application</h1>
+        <p class="intro-text">
+          Fill in your details step by step before submitting your application.
+        </p>
+      </div>
+
+      <div class="progress-header" aria-live="polite">
+        <div class="progress-top">
+          <p class="progress-label">Progress</p>
+          <p class="progress-text" id="progressText">Step 1 of 4</p>
+          <p class="progress-note">Complete each step before moving forward.</p>
+        </div>
+        <div class="progress-bar" aria-hidden="true">
+          <span id="progressFill"></span>
+        </div>
+      </div>
+
+      <form id="applicationForm" novalidate>
+        <section class="form-step active" data-step="1" aria-labelledby="step-1-title">
+          <div class="step-heading">
+            <h2 id="step-1-title">Basic Information</h2>
+            <p>Add your main details first.</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field-group full-width">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+              <p class="error-message" id="fullNameError"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+              <p class="error-message" id="emailError"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="country">Country</label>
+              <select id="country" name="country" required>
+                <option value="">Select your country</option>
+                <option value="Pakistan">Pakistan</option>
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="Germany">Germany</option>
+                <option value="Turkey">Turkey</option>
+                <option value="Malaysia">Malaysia</option>
+                <option value="UAE">UAE</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="error-message" id="countryError"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-step" data-step="2" aria-labelledby="step-2-title">
+          <div class="step-heading">
+            <h2 id="step-2-title">Application Category</h2>
+            <p>Select the option that matches your case.</p>
+          </div>
+
+          <fieldset class="option-group">
+            <legend class="sr-only">Choose a category</legend>
+
+            <label class="option-card" for="fullyFunded">
+              <input type="radio" id="fullyFunded" name="category" value="Fully Funded">
+              <span class="option-content">
+                <strong>Fully Funded</strong>
+                <small>Includes a motivation statement.</small>
+              </span>
+            </label>
+
+            <label class="option-card" for="invitationLetter">
+              <input type="radio" id="invitationLetter" name="category" value="Invitation Letter">
+              <span class="option-content">
+                <strong>Invitation Letter</strong>
+                <small>Needs passport and travel purpose.</small>
+              </span>
+            </label>
+
+            <label class="option-card" for="selfFunded">
+              <input type="radio" id="selfFunded" name="category" value="Self-Funded">
+              <span class="option-content">
+                <strong>Self-Funded</strong>
+                <small>Requires budget confirmation.</small>
+              </span>
+            </label>
+          </fieldset>
+          <p class="error-message" id="categoryError"></p>
+        </section>
+
+        <section class="form-step" data-step="3" aria-labelledby="step-3-title">
+          <div class="step-heading">
+            <h2 id="step-3-title">Category Details</h2>
+            <p id="dynamicStepText">Complete the extra details for your selected category.</p>
+          </div>
+
+          <div id="dynamicFields" class="field-grid"></div>
+        </section>
+
+        <section class="form-step" data-step="4" aria-labelledby="step-4-title">
+          <div class="step-heading">
+            <h2 id="step-4-title">Review and Submit</h2>
+            <p>Review your information before you submit.</p>
+          </div>
+
+          <div class="summary-box" id="summaryBox" aria-live="polite"></div>
+        </section>
+
+        <div class="button-row">
+          <button type="button" class="secondary-btn" id="prevBtn">Previous</button>
+          <button type="button" class="primary-btn" id="nextBtn">Next</button>
+          <button type="submit" class="primary-btn hidden" id="submitBtn">Submit Application</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
